@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Device Preview - Vasupalli Durga Prasad</title>
+<style>
+  :root {
+    --gap: 24px;
+    --bg: #f4f6fb;
+    --text: #222831;
+    --muted: #6b7280;
+    --border: #e2e6ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 30px 20px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+  }
+  p.sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+
+  .devices {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--gap);
+    flex-wrap: wrap;
+  }
+
+  .device {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 2px 10px rgba(16, 21, 43, 0.08);
+  }
+
+  .device-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .device-label span.width {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  iframe {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: block;
+  }
+
+  /* Mobile:  <= 768px  -> preview at 375px */
+  .mobile iframe { width: 375px; height: 700px; }
+
+  /* Tablet:  769px - 1024px -> preview at 900px */
+  .tablet iframe { width: 900px; height: 700px; }
+
+  /* Desktop: > 1024px -> preview at 1280px */
+  .desktop iframe { width: 1280px; height: 700px; }
+
+  @media (max-width: 1400px) {
+    .desktop iframe { width: 100%; max-width: 1280px; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Vasupalli Durga Prasad — Device Preview</h1>
+  <p class="sub">Same page, three breakpoints: Mobile (&le;768px), Tablet (769px&ndash;1024px), Desktop (&gt;1024px)</p>
+
+  <div class="devices">
+    <div class="device mobile">
+      <div class="device-label">Mobile <span class="width">375px (&le;768px)</span></div>
+      <iframe src="index.html" title="Mobile preview"></iframe>
+    </div>
+
+    <div class="device tablet">
+      <div class="device-label">Tablet <span class="width">900px (769&ndash;1024px)</span></div>
+      <iframe src="index.html" title="Tablet preview"></iframe>
+    </div>
+
+    <div class="device desktop">
+      <div class="device-label">Desktop <span class="width">1280px (&gt;1024px)</span></div>
+      <iframe src="index.html" title="Desktop preview"></iframe>
+    </div>
+  </div>
+
+</body>
+</html>
